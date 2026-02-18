@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Women Safety - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    .logo {
+      width: 150px;   /* adjust size */
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #05180e;
+    }
+
+    .slogan {
+      font-size: 15px;
+      font-style: italic;
+      color: #ff4081;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ff4081;
+      box-shadow: 0 0 5px rgba(255,64,129,0.5);
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      background-color: #ff4081;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #e91e63;
+    }
+
+    .link {
+      display: block;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #ff4081;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo above login -->
+    <img src="images/SheShield.png.png" alt="SheShield Logo" class="logo">
+
+    <h2>Login</h2>
+    <p class="slogan">“Login to safety, logout from fear.”</p>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-section active">
+      <input type="email" placeholder="Enter Email ID" required><br>
+      <input type="password" placeholder="Enter Password" required><br>
+      <button onclick="alert('Login clicked!')">Sign In</button>
+      <a class="link" onclick="showForm('forgotForm')">Forgot Password?</a>
+      <a class="link" onclick="showForm('signupForm')">No account? Sign Up</a>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div id="forgotForm" class="form-section">
+      <input type="text" placeholder="Enter Full Name" required><br>
+      <input type="email" placeholder="Enter Email ID" required><br>
+      <input type="password" placeholder="Reset Password" required><br>
+      <button onclick="alert('Password reset requested!')">Reset Password</button>
+      <a class="link" onclick="showForm('loginForm')">Back to Login</a>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="form-section">
+      <input type="text" placeholder="Enter Full Name" required><br>
+      <input type="email" placeholder="Enter Email ID" required><br>
+      <input type="password" placeholder="Enter Password" required><br>
+      <input type="password" placeholder="Confirm Password" required><br>
+      <button onclick="validateSignup()">Sign Up</button>
+      <a class="link" onclick="showForm('loginForm')">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    function showForm(formId) {
+      document.querySelectorAll('.form-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(formId).classList.add('active');
+    }
+
+    function validateSignup() {
+      const inputs = document.querySelectorAll('#signupForm input');
+      const password = inputs[2].value;
+      const confirmPassword = inputs[3].value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+      } else {
+        alert("Sign Up successful!");
+      }
+    }
+
+    document.querySelectorAll('input').forEach((input, index, allInputs) => {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const next = allInputs[index + 1];
+          if (next) {
+            next.focus();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

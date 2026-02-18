@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SheShield - Cover Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* Dynamic gradient background with animation */
+      background: linear-gradient(135deg, #ffffff, #ffe6f0, #ffb6c1);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #333;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .cover-container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .cover-img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #05180e;
+      margin-bottom: 15px;
+    }
+
+    .intro {
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      color: #444;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      background-color: #ff4081;
+      color: #fff;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #dc127b;
+    }
+
+    footer {
+      background-color: #05180e;
+      color: #fff;
+      padding: 15px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover-container">
+    <!-- Cover Image -->
+    <img src="images/cover.jpeg" alt="Cover Image" class="cover-img">
+
+    <!-- Title -->
+    <h1>Welcome to SheShield</h1>
+
+    <!-- Intro Paragraph -->
+    <p class="intro">
+      SheShield is dedicated to empowering women with safety, confidence, and support.  
+      Our mission is to create a world where every woman feels secure, valued, and free from fear.  
+      We provide tools, awareness, and a strong community to ensure that women can live without compromise.  
+      Safety is not just protection — it is freedom, dignity, and empowerment.  
+      Through innovation and compassion, SheShield strives to build a safer society where women thrive, 
+      voices are heard, and equality is celebrated.
+    </p>
+
+    <!-- Button to Login Page -->
+    <button class="btn" onclick="window.location.href='login.html'">Proceed to Login</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 SheShield | Women Safety Initiative. All Rights Reserved.
+  </footer>
+</body>
+</html>
